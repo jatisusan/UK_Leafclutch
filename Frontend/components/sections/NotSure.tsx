@@ -1,6 +1,7 @@
 import { NotSureData } from "@/types/content";
 import SectionHeading from "../ui/SectionHeading";
 import Link from "next/link";
+import Button from "../ui/Button";
 
 const NotSure = ({ data }: { data: NotSureData }) => {
   const { heading, body, cta } = data;
@@ -16,9 +17,12 @@ const NotSure = ({ data }: { data: NotSureData }) => {
         <div className="flex flex-col gap-4">
           <p className="text-lg leading-relaxed text-text-medium">{body}</p>
 
-          <Link href={cta.href}>
-            <button className="btn btn-primary">{cta.label}</button>
-          </Link>
+          <Button
+            href={cta.href}
+            label={cta.label}
+            variant="primary"
+            showArrow
+          />
         </div>
       </div>
     </section>

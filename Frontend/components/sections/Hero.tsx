@@ -1,7 +1,6 @@
-import { HeroData } from "@/types/content";
-import Link from "next/link";
-import { ArrowUpRightIcon } from "@phosphor-icons/react/dist/ssr";
+import type { HeroData } from "@/types/content";
 import { Reveal } from "../ui/Reveal";
+import Button from "../ui/Button";
 
 const Hero = ({ data }: { data: HeroData }) => {
   const { eyebrow, heading, body, primary_cta, secondary_cta } = data;
@@ -29,25 +28,20 @@ const Hero = ({ data }: { data: HeroData }) => {
             </p>
 
             <div className="mt-8 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
-              <Link
+              <Button
                 href={primary_cta.href}
-                data-enquire-location="hero"
-                className="btn btn-primary pl-5 pr-2 text-background"
-              >
-                {primary_cta.label}
-                <span className="bg-background rounded-full inline-flex size-9 shrink-0 items-center justify-center ml-4">
-                  <ArrowUpRightIcon size={18} className="text-primary" />
-                </span>
-              </Link>
-              <Link
+                label={primary_cta.label}
+                variant="primary"
+                showArrow
+                enquireLocation="hero"
+                className="text-background"
+              />
+              <Button
                 href={secondary_cta.href}
-                className="btn btn-outline pl-5 pr-2"
-              >
-                {secondary_cta.label}
-                <span className="border-2 border-primary rounded-full inline-flex size-9 shrink-0 items-center justify-center ml-4">
-                  <ArrowUpRightIcon size={18} className="text-primary" />
-                </span>
-              </Link>
+                label={secondary_cta.label}
+                variant="outline"
+                showArrow
+              />
             </div>
           </div>
         </Reveal>

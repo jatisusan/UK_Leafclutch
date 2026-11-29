@@ -1,4 +1,4 @@
-import type { LandingPage } from "@/types/content";
+import type { LandingPage, SiteSettings } from "@/types/content";
 
 const LOREM =
   "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.";
@@ -273,3 +273,14 @@ export const mockLanding: LandingPage = {
     },
   ],
 };
+
+export const mockSettings = {
+  revision: 1,
+  data: {
+    contact: {
+      email: "hello@example.com",
+      phone: "+442079460958",
+      hours: { summary: "Mon to Fri, 9am to 5pm", timezone: "Europe/London" },
+    },
+  },
+} as SiteSettings;

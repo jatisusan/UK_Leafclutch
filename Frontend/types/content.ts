@@ -154,3 +154,52 @@ export interface LandingPage {
   sections: Section[]; // always 10, in render order
 }
 
+
+// ---------- settings ----------
+export interface SiteSettings {
+  revision: number;
+  data: {
+    company: {
+      legal_name: string;
+      trading_name?: string | null;
+      country: string;
+      address: string[];
+      uk_establishment?: boolean;
+      home_registry?: string | null;
+      registration_number?: string | null;
+      head_office_location?: string | null;
+      legal_form?: string | null;
+      limited_liability?: string | null;
+      insolvency_information?: string | null;
+      vat_number?: string | null;
+    };
+    logo: MediaImage | null;
+    nepal_site_url: string | null;
+    contact: {
+      email: string;
+      phone: string | null; // E.164
+      phone_hours?: string;
+      hours: { summary?: string; timezone: "Europe/London" };
+    };
+    locations?: {
+      name: string;
+      address: string[];
+      country: string;
+      phone: string | null;
+      phone_hours?: string;
+    }[];
+    footer_note?: string | null;
+    footer_links?: Link[];
+    seo_defaults?: {
+      title_suffix?: string | null;
+      description?: string | null;
+      og_image?: MediaImage | null;
+    };
+    cta: Cta;
+  };
+}
+
+export interface Link {
+  label: string;
+  href: string;
+}

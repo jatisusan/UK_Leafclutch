@@ -10,29 +10,11 @@ import Faq from "@/components/sections/Faq";
 import Testimonials from "@/components/sections/Testimonials";
 import About from "@/components/sections/About";
 
-import { getLandingPage } from "@/lib/content";
-import type { Section } from "@/types/content";
+import { getLandingPage, getSettings } from "@/lib/content";
+import type { Section, SiteSettings } from "@/types/content";
+import Contact from "@/components/sections/Contact";
 
-export const aboutMock = {
-  leftPoints: [
-    "Based in Nepal",
-    "Working UK hours",
-    "Plain-English updates",
-    "You own your code",
-  ],
-  rightPoints: [
-    "Small, focused team",
-    "One point of contact",
-    "Secure by default",
-    "Clear handover",
-  ],
-  closingTitle: "Built in Nepal, for UK businesses",
-  closingText:
-    "We're a development team in Nepal. We work UK hours and keep you updated in plain English, from first call to handover.",
-};
-
-
-function renderSection(section: Section) {
+function renderSection(section: Section, settings: SiteSettings) {
   switch (section.key) {
     case "hero":
       return <Hero data={section.data} />;
@@ -53,18 +35,18 @@ function renderSection(section: Section) {
     case "faqs":
       return <Faq data={section.data} />;
     case "contact":
-      // TODO: build Contact
-      return null;
+      return <Contact data={section.data} contact={settings.data.contact} />;
   }
 }
 
 export default async function Home() {
-  const page = await getLandingPage();
-
+  const [page, settings] = await Promise.all([getLandingPage(), getSettings()]);
   return (
     <div className="min-h-screen">
       {page.sections.map((section) => (
-        <Fragment key={section.key}>{renderSection(section)}</Fragment>
+        <Fragment key={section.key}>
+          {renderSection(section, settings)}
+        </Fragment>
       ))}
     </div>
   );
