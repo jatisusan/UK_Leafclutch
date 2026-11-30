@@ -29,49 +29,35 @@ export default function About({ data }: { data: AboutData }) {
     () => {
       const mm = gsap.matchMedia();
 
-      mm.add(
-        {
-          isMobile: "(max-width: 767px)",
-          motionOK: "(prefers-reduced-motion: no-preference)",
-        },
-        (context) => {
-          const { isMobile, motionOK } = context.conditions as {
-            isMobile: boolean;
-            motionOK: boolean;
-          };
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: root.current,
+            start: "top top",
+            end: "bottom center",
+            scrub: 1.5,
+            pin: true,
+          },
+        });
 
-          // Reduced motion: no animation, CSS shows a plain stacked layout
-          if (!motionOK) return;
-
-          const tl = gsap.timeline({
-            scrollTrigger: {
-              trigger: root.current,
-              start: isMobile ? "top 20%" : "top top",
-              end: "bottom center",
-              scrub: 1.5,
-              pin: true,
-            },
-          });
-
-          tl.to(".will-fade", {
-            opacity: 0,
-            stagger: 0.2,
+        tl.to(".will-fade", {
+          opacity: 0,
+          stagger: 0.2,
+          ease: "power1.inOut",
+        })
+          .to(".masked-img", {
+            scale: 1.3,
+            maskPosition: "center",
+            maskSize: "400%",
+            duration: 2,
             ease: "power1.inOut",
           })
-            .to(".masked-img", {
-              scale: 1.3,
-              maskPosition: "center",
-              maskSize: "400%",
-              duration: 2,
-              ease: "power1.inOut",
-            })
-            .to(".masked-content", {
-              opacity: 1,
-              duration: 1,
-              ease: "power1.inOut",
-            });
-        },
-      );
+          .to(".masked-content", {
+            opacity: 1,
+            duration: 1,
+            ease: "power1.inOut",
+          });
+      });
 
       return () => mm.revert();
     },
@@ -93,7 +79,7 @@ export default function About({ data }: { data: AboutData }) {
           About LeafClutch
         </h2>
 
-        <div className="relative mt-40 flex flex-col gap-10 md:mt-0 md:flex-row md:justify-between">
+        <div className="relative flex flex-col gap-10 md:flex-row md:justify-between">
           <ul className="will-fade space-y-4">
             {leftPoints.map((point) => (
               <li key={point} className="flex items-center gap-2">
@@ -124,7 +110,7 @@ export default function About({ data }: { data: AboutData }) {
           </ul>
         </div>
 
-        <div className="masked-content mt-10 w-[calc(100%-2.5rem)] max-w-4xl space-y-4 text-center motion-safe:absolute motion-safe:bottom-6 motion-safe:left-1/2 motion-safe:-translate-x-1/2 motion-safe:opacity-0 md:motion-safe:bottom-12">
+        <div className="masked-content mt-10 w-[calc(100%-2.5rem)] max-w-4xl space-y-4 text-center motion-safe:absolute motion-safe:bottom-[calc(100%-100dvh+1.5rem)] motion-safe:left-1/2 motion-safe:-translate-x-1/2 motion-safe:opacity-0 md:motion-safe:bottom-12">
           <h3 className="text-2xl font-semibold md:text-5xl">{heading}</h3>
           {body.map((paragraph, index) => (
             <p
