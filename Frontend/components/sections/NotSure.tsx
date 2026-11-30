@@ -1,6 +1,5 @@
 import { NotSureData } from "@/types/content";
 import SectionHeading from "../ui/SectionHeading";
-import Link from "next/link";
 import Button from "../ui/Button";
 
 const NotSure = ({ data }: { data: NotSureData }) => {
