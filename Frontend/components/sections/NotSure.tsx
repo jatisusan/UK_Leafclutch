@@ -17,8 +17,8 @@ const NotSure = ({ data }: { data: NotSureData }) => {
           <p className="text-lg leading-relaxed text-text-medium">{body}</p>
 
           <Button
-            href={cta.href}
-            label={cta.label}
+            href={cta?.href ?? "#contact"}
+            label={cta?.label ?? "Get in touch"}
             variant="primary"
             showArrow
           />

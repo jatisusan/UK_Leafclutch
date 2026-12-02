@@ -9,10 +9,10 @@ import HowWeWork from "@/components/sections/HowWeWork";
 import Faq from "@/components/sections/Faq";
 import Testimonials from "@/components/sections/Testimonials";
 import About from "@/components/sections/About";
-
-import { getLandingPage, getSettings } from "@/lib/content";
-import type { Section, SiteSettings } from "@/types/content";
 import Contact from "@/components/sections/Contact";
+
+import { getLandingPage, getSettings } from "@/lib/content/index";
+import type { Section, SiteSettings } from "@/types/content";
 
 function renderSection(section: Section, settings: SiteSettings) {
   switch (section.key) {

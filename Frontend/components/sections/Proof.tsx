@@ -40,7 +40,6 @@ const Proof = ({ data }: { data: ProofData }) => {
                 <div>
                   <dd className="text-4xl font-bold tracking-tight text-white sm:text-5xl">
                     {item.value}
-                    {item.suffix}
                   </dd>
                   <dt className="mt-1 text-sm font-medium text-white/75 sm:text-base">
                     {item.label}

@@ -1,10 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import {
-  footerNavigationLinks,
-  footerServicesLinks,
-} from "@/constants/navigation";
 import { cacheLife } from "next/cache";
+import { getLandingPage, getSettings } from "@/lib/content/index";
 
 async function getCurrentYear() {
   "use cache";
@@ -13,7 +10,17 @@ async function getCurrentYear() {
 }
 
 const Footer = async () => {
-  const currentYear = await getCurrentYear();
+  const [currentYear, landingPage, settings] = await Promise.all([
+    getCurrentYear(),
+    getLandingPage(),
+    getSettings(),
+  ]);
+  const services = landingPage.sections.find(
+    (section) => section.key === "services",
+  );
+  const serviceItems =
+    services?.data.groups.flatMap((group) => group.items) ?? [];
+  const { company, footer_links, legal_pages } = settings.data;
 
   return (
     <footer className="relative isolate overflow-hidden bg-primary text-white">
@@ -51,14 +58,27 @@ const Footer = async () => {
               digital services.
             </p>
             <p className="mt-4 text-sm leading-6 text-white/60">
-              Company details
+              {company.geographic_address}, {company.country_of_incorporation}
             </p>
+            {company.registration_number && (
+              <p className="mt-1 text-sm leading-6 text-white/60">
+                {company.home_registry
+                  ? `${company.home_registry} registration number`
+                  : "Registration number"}
+                : {company.registration_number}
+              </p>
+            )}
+            {company.vat_number && (
+              <p className="mt-1 text-sm leading-6 text-white/60">
+                VAT number: {company.vat_number}
+              </p>
+            )}
           </div>
 
           <nav aria-label="Footer navigation">
             <h2 className="font-jakarta text-base font-semibold">Explore</h2>
             <ul className="mt-4 space-y-1">
-              {footerNavigationLinks.map((link) => (
+              {footer_links.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
@@ -74,13 +94,13 @@ const Footer = async () => {
           <nav aria-label="Footer services">
             <h2 className="font-jakarta text-base font-semibold">Services</h2>
             <ul className="mt-4 space-y-1">
-              {footerServicesLinks.map((link) => (
-                <li key={link.label}>
+              {serviceItems.map((service) => (
+                <li key={service.id}>
                   <Link
-                    href={link.href}
+                    href="/#services"
                     className="inline-flex min-h-11 items-center py-2 text-sm text-white/70 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none"
                   >
-                    {link.label}
+                    {service.title}
                   </Link>
                 </li>
               ))}
@@ -92,34 +112,20 @@ const Footer = async () => {
       <div className="relative z-10 border-t border-white/20">
         <div className="section-inner flex flex-col gap-3 px-5 py-5 text-sm text-white/65 sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-10">
           <p>
-            &copy; {currentYear} LeafClutch Technologies. All rights reserved.
+            &copy; {currentYear} {company.legal_name}. All rights reserved.
           </p>
           <nav aria-label="Legal">
             <ul className="flex flex-wrap gap-x-5">
-              <li>
-                <Link
-                  href="/privacy"
-                  className="inline-flex min-h-11 items-center py-2 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none"
-                >
-                  Privacy notice
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/cookies"
-                  className="inline-flex min-h-11 items-center py-2 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none"
-                >
-                  Cookie policy
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/terms"
-                  className="inline-flex min-h-11 items-center py-2 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none"
-                >
-                  Terms of use
-                </Link>
-              </li>
+              {legal_pages.map((page) => (
+                <li key={page.key}>
+                  <Link
+                    href={page.path}
+                    className="inline-flex min-h-11 items-center py-2 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none"
+                  >
+                    {page.title}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </nav>
         </div>

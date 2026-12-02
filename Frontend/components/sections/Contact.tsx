@@ -8,14 +8,15 @@ type Props = {
 };
 
 const Contact = ({ data, contact }: Props) => {
-  const { heading, body, next_steps, form, privacy_note } = data;
+  const { heading, body, form } = data;
+  const responseTime = data.response_time_text;
+  const whatHappensNext = data.what_happens_next;
 
   // The API sends E.164 (+442079460958). Show it the UK way.
   const parsed = contact.phone
     ? parsePhoneNumberFromString(contact.phone)
     : undefined;
   const phoneDisplay = parsed?.formatNational() ?? contact.phone;
-  const hours = contact.hours?.summary;
 
   return (
     <section
@@ -38,9 +39,10 @@ const Contact = ({ data, contact }: Props) => {
           )}
         </div>
 
-        {/* Form goes here */}
         <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
-          <ContactForm services={form.services} privacyNote={privacy_note} />
+          <ContactForm
+            services={form.services.map((service) => service.label)}
+          />
         </div>
 
         <aside
@@ -48,27 +50,33 @@ const Contact = ({ data, contact }: Props) => {
           className="space-y-10 lg:col-start-1 lg:row-start-2"
         >
           <div>
-            <h3 className="font-jakarta text-lg font-bold">
-              What happens next
-            </h3>
-            <ol className="mt-4 space-y-4">
-              {next_steps.map((step, index) => (
-                <li key={step.title} className="flex gap-4">
-                  <span
-                    aria-hidden="true"
-                    className="flex size-7 shrink-0 items-center justify-center rounded-full bg-text-light text-sm font-semibold text-primary"
-                  >
-                    {index + 1}
-                  </span>
-                  <div>
-                    <p className="font-semibold">{step.title}</p>
-                    <p className="mt-1 text-sm leading-relaxed text-text-light sm:text-base">
-                      {step.body}
-                    </p>
-                  </div>
-                </li>
-              ))}
-            </ol>
+            {(responseTime || whatHappensNext) && (
+              <>
+                <h3 className="font-jakarta text-lg font-bold">
+                  What happens next
+                </h3>
+                <ol className="mt-4 space-y-4">
+                  <li className="flex gap-4">
+                    <span
+                      aria-hidden="true"
+                      className="flex size-7 shrink-0 items-center justify-center rounded-full bg-text-light text-sm font-semibold text-primary"
+                    >
+                      1
+                    </span>
+                    <div>
+                      {responseTime && (
+                        <p className="font-semibold">{responseTime}</p>
+                      )}
+                      {whatHappensNext && (
+                        <p className="mt-1 text-sm leading-relaxed text-text-light sm:text-base">
+                          {whatHappensNext}
+                        </p>
+                      )}
+                    </div>
+                  </li>
+                </ol>
+              </>
+            )}
           </div>
 
           <div>
@@ -86,19 +94,27 @@ const Contact = ({ data, contact }: Props) => {
                   <dt className="text-sm text-text-light">Phone</dt>
                   <dd>
                     <p>{phoneDisplay}</p>
-                    {contact.phone_hours && (
-                      <p className="text-sm text-text-light">
-                        {contact.phone_hours}
-                      </p>
-                    )}
                   </dd>
                 </div>
               )}
 
-              {hours && (
+              {contact.working_hours.length > 0 && (
                 <div>
-                  <dt className="text-sm text-text-light">Hours (UK time)</dt>
-                  <dd>{hours}</dd>
+                  <dt className="text-sm text-text-light">Hours</dt>
+                  <dd>
+                    {contact.working_hours.map(
+                      ({ day, closed, opens, closes }) => (
+                        <p key={day}>
+                          {day}:{" "}
+                          {closed
+                            ? "Closed"
+                            : [opens, closes]
+                                .filter((time): time is string => Boolean(time))
+                                .join(" - ")}
+                        </p>
+                      ),
+                    )}
+                  </dd>
                 </div>
               )}
             </dl>

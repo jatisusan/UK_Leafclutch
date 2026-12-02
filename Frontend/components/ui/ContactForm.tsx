@@ -2,16 +2,14 @@
 
 import Link from "next/link";
 import { ArrowUpRightIcon } from "@phosphor-icons/react";
-import type { ContactData } from "@/types/content";
 
 const OTHER_SERVICE = "other";
 
 type Props = {
   services: string[];
-  privacyNote: ContactData["privacy_note"];
 };
 
-export default function ContactForm({ services, privacyNote }: Props) {
+export default function ContactForm({ services }: Props) {
   return (
     <form
       aria-label="Enquiry form"
@@ -127,14 +125,14 @@ export default function ContactForm({ services, privacyNote }: Props) {
       </button>
 
       <p className="text-sm leading-relaxed text-text-light text-right">
-        {privacyNote.text}{" "}
+        By sending this enquiry you agree to our{" "}
         <Link
           href="/privacy"
           className={
             "font-medium underline underline-offset-2 hover:no-underline"
           }
         >
-          {privacyNote.link_label}
+          Privacy Policy
         </Link>
       </p>
     </form>

@@ -1,205 +1,227 @@
 // ---------- shared ----------
 export interface MediaImage {
-  url: string; // host-free, e.g. /media/abc.webp
+  id: string;
+  url: string;
   alt: string;
-  width: number;
-  height: number;
+  width?: number | null;
+  height?: number | null;
+}
+
+export interface ProjectImage extends MediaImage {
+  role: "cover" | "screenshot";
 }
 
 export interface Cta {
   label: string;
-  href: string; // fixed by the API: #contact or #work
+  href: string;
+}
+
+export interface Link {
+  label: string;
+  href: string;
 }
 
 // ---------- page shell ----------
 export interface Seo {
-  title: string;
-  description: string;
-  og_image: MediaImage | null;
-  noindex: boolean;
+  meta_title?: string | null;
+  meta_description?: string | null;
+  default_social_image_media_id?: string | null;
 }
 
 // ---------- section data, by key ----------
 export interface HeroData {
-  eyebrow: string | null;
   heading: string;
   body?: string | null;
-  primary_cta: Cta;
-  secondary_cta: Cta;
+  primary_cta?: Cta | null;
+  secondary_cta?: Cta | null;
+  media_id?: string | null;
 }
 
 export interface ProofItem {
+  id: string;
   label: string;
-  value: string; // a string, not a number
-  prefix?: string | null;
-  suffix?: string | null;
+  value: string;
+  context?: string | null;
 }
 
 export interface ProofData {
-  items: ProofItem[]; // 0 to 4, hide the section if empty
+  heading?: string | null;
+  items: ProofItem[];
 }
 
 export interface ServiceItem {
+  id: string;
   title: string;
   summary: string;
 }
+
 export interface ServiceGroup {
+  id: string;
   title: string;
-  items: ServiceItem[]; // 2 to 6
+  description?: string | null;
+  items: ServiceItem[];
 }
+
 export interface ServicesData {
   heading: string;
   intro?: string | null;
-  nav_label: string;
-  groups: ServiceGroup[]; // 3 to 4
+  groups: ServiceGroup[];
 }
 
 export interface NotSureData {
   heading: string;
-  body?: string | null;
-  cta: Cta;
+  body: string;
+  cta?: Cta | null;
 }
 
 export interface WorkItem {
   id: string;
   title: string;
-  client: string | null;
   client_need: string;
-  built: string;
-  technologies?: string[]; // 0 to 8
-  result: string | null;
-  images?: MediaImage[]; // 0 to 3
+  work_done: string;
+  technologies: string[];
+  result?: string | null;
+  images: ProjectImage[];
+  category?: string | null;
 }
+
 export interface WorkData {
   heading: string;
   intro?: string | null;
-  nav_label: string;
-  items: WorkItem[]; // 3 to 6
+  items: WorkItem[];
 }
 
 export interface TitleBody {
   title: string;
   body: string;
 }
+
 export interface ProcessData {
   heading: string;
   intro?: string | null;
-  nav_label: string;
-  stages: TitleBody[]; // exactly 4
-  assurances: TitleBody[]; // exactly 3
+  stages?: TitleBody[];
+  code_ownership_note?: string | null;
+  security_note?: string | null;
+  uk_hours_note?: string | null;
 }
 
 export interface AboutData {
   heading: string;
-  body: string[]; // 1 to 4 paragraphs
-  nav_label: string;
-  image: MediaImage | null;
+  body: string[];
+  media_id?: string | null;
 }
 
 export interface TestimonialItem {
   id: string;
   quote: string;
-  name: string | null;
-  role: string | null;
-  company: string | null;
+  attribution_name: string;
+  attribution_role?: string | null;
+  attribution_organisation?: string | null;
 }
+
 export interface TestimonialsData {
-  heading: string;
-  items: TestimonialItem[]; // 0 to 6, hide the section if empty
+  heading?: string | null;
+  intro?: string | null;
+  items: TestimonialItem[];
 }
 
 export interface FaqItem {
+  id: string;
   question: string;
-  answer: string; // plain text
+  answer: string;
 }
+
 export interface FaqsData {
   heading: string;
+  intro?: string | null;
   items: FaqItem[];
+}
+
+export interface ServiceOption {
+  id: string;
+  label: string;
 }
 
 export interface ContactData {
   heading: string;
   body?: string | null;
-  nav_label: string;
-  next_steps: TitleBody[]; // 1 to 4
-  privacy_note: { text: string; link_label: string };
-  form: { services: string[] };
+  response_time_text?: string | null;
+  what_happens_next?: string | null;
+  calendar_link?: Cta | null;
+  form: { services: ServiceOption[] };
 }
 
 // ---------- sections (discriminated on key) ----------
-interface SectionBase {
-  nav_label: string | null;
-}
-
 export type Section =
-  | (SectionBase & { key: "hero"; type: "hero"; data: HeroData })
-  | (SectionBase & { key: "proof"; type: "proof_figures"; data: ProofData })
-  | (SectionBase & { key: "services"; type: "service_groups"; data: ServicesData })
-  | (SectionBase & { key: "not-sure"; type: "not_sure"; data: NotSureData })
-  | (SectionBase & { key: "work"; type: "featured_work"; data: WorkData })
-  | (SectionBase & { key: "process"; type: "how_we_work"; data: ProcessData })
-  | (SectionBase & { key: "about"; type: "about"; data: AboutData })
-  | (SectionBase & { key: "testimonials"; type: "testimonials"; data: TestimonialsData })
-  | (SectionBase & { key: "faqs"; type: "faqs"; data: FaqsData })
-  | (SectionBase & { key: "contact"; type: "contact"; data: ContactData });
+  | { key: "hero"; type: "hero"; data: HeroData }
+  | { key: "proof"; type: "proof_figures"; data: ProofData }
+  | { key: "services"; type: "service_groups"; data: ServicesData }
+  | { key: "not-sure"; type: "not_sure"; data: NotSureData }
+  | { key: "work"; type: "featured_work"; data: WorkData }
+  | { key: "process"; type: "how_we_work"; data: ProcessData }
+  | { key: "about"; type: "about"; data: AboutData }
+  | { key: "testimonials"; type: "testimonials"; data: TestimonialsData }
+  | { key: "faqs"; type: "faqs"; data: FaqsData }
+  | { key: "contact"; type: "contact"; data: ContactData };
 
 export type SectionKey = Section["key"];
 
 export interface LandingPage {
-  type: "landing";
-  path: "/";
-  revision: number;
-  published_at: string | null;
   seo: Seo;
-  sections: Section[]; // always 10, in render order
+  sections: Section[];
 }
 
-
 // ---------- settings ----------
+export interface OpeningDay {
+  day:
+    | "Monday"
+    | "Tuesday"
+    | "Wednesday"
+    | "Thursday"
+    | "Friday"
+    | "Saturday"
+    | "Sunday";
+  closed: boolean;
+  opens?: string | null;
+  closes?: string | null;
+}
+
+export interface LegalLink {
+  key: "privacy" | "cookies" | "terms" | "accessibility";
+  slug: string;
+  title: string;
+  path: string;
+}
+
+export interface PrivacyNotice {
+  version_id: string;
+  version_label: string;
+  title: string;
+  path: string;
+}
+
 export interface SiteSettings {
-  revision: number;
   data: {
     company: {
       legal_name: string;
-      trading_name?: string | null;
-      country: string;
-      address: string[];
-      uk_establishment?: boolean;
+      country_of_incorporation: string;
+      geographic_address: string;
       home_registry?: string | null;
       registration_number?: string | null;
       head_office_location?: string | null;
       legal_form?: string | null;
-      limited_liability?: string | null;
+      limited_liability_status?: string | null;
       insolvency_information?: string | null;
       vat_number?: string | null;
     };
-    logo: MediaImage | null;
-    nepal_site_url: string | null;
     contact: {
       email: string;
-      phone: string | null; // E.164
-      phone_hours?: string;
-      hours: { summary?: string; timezone: "Europe/London" };
+      phone?: string | null;
+      working_hours: OpeningDay[];
     };
-    locations?: {
-      name: string;
-      address: string[];
-      country: string;
-      phone: string | null;
-      phone_hours?: string;
-    }[];
-    footer_note?: string | null;
-    footer_links?: Link[];
-    seo_defaults?: {
-      title_suffix?: string | null;
-      description?: string | null;
-      og_image?: MediaImage | null;
-    };
-    cta: Cta;
+    footer_links: Link[];
+    legal_pages: LegalLink[];
+    privacy_notice: PrivacyNotice | null;
+    seo_defaults: Seo;
   };
-}
-
-export interface Link {
-  label: string;
-  href: string;
 }

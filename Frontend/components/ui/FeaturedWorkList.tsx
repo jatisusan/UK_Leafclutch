@@ -44,14 +44,6 @@ const FeaturedWorkList = ({ projects }: { projects: WorkItem[] }) => {
                   >
                     <div className="overflow-hidden">
                       <div className="grid md:grid-cols-2 gap-4 pt-4 text-base">
-                        {p.client && (
-                          <p>
-                            <span className="block text-sm text-accent font-jakarta font-medium uppercase tracking-wide">
-                              The Client
-                            </span>
-                            {p.client}
-                          </p>
-                        )}
                         <p>
                           <span className="block text-sm text-accent font-jakarta font-medium uppercase tracking-wide">
                             The Need
@@ -62,7 +54,7 @@ const FeaturedWorkList = ({ projects }: { projects: WorkItem[] }) => {
                           <span className="block text-sm text-accent font-jakarta font-medium uppercase tracking-wide">
                             What We Built
                           </span>
-                          {p.built}
+                          {p.work_done}
                         </p>
                         <p>
                           <span className="block text-sm text-accent font-jakarta font-medium uppercase tracking-wide">

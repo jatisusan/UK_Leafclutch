@@ -16,8 +16,6 @@ const IMAGE_POSITIONS = [
   { top: "15%", left: "38%", width: "24%", rotate: "0deg", zIndex: 0 },
 ];
 
-const BADGE = "Software development for UK businesses";
-
 const STATS = [
   "You own the code",
   "UK-hours contact",
@@ -31,14 +29,12 @@ const HERO_IMAGES = Array.from(
 
 const Hero = ({ data }: { data: HeroData }) => {
   const { heading, body, primary_cta, secondary_cta } = data;
-  const collage = HERO_IMAGES;
-  const badge = BADGE;
   const stats = STATS;
 
   return (
     <section
       aria-labelledby="hero-heading"
-      className="section-padding relative overflow-x-clip lg:pt-12"
+      className="section-padding relative overflow-x-clip"
     >
       {/* Dot grid */}
       <div
@@ -54,15 +50,15 @@ const Hero = ({ data }: { data: HeroData }) => {
 
       {/* Technical borders (large screens only) */}
       <div aria-hidden="true" className="pointer-events-none hidden lg:block">
-        <div className="absolute inset-x-0 top-24 h-px bg-primary/10" />
+        <div className="absolute inset-x-0 top-16 h-px bg-primary/10" />
         <div className="absolute inset-x-0 bottom-24 h-px bg-primary/10" />
         <div className="absolute inset-y-0 left-8 w-px bg-primary/10 md:left-16" />
         <div className="absolute inset-y-0 right-8 w-px bg-primary/10 md:right-16" />
 
         {/* Crosshairs */}
         {[
-          "top-24 left-8 md:left-16 -translate-x-1/2 -translate-y-1/2",
-          "top-24 right-8 md:right-16 translate-x-1/2 -translate-y-1/2",
+          "top-16 left-8 md:left-16 -translate-x-1/2 -translate-y-1/2",
+          "top-16 right-8 md:right-16 translate-x-1/2 -translate-y-1/2",
           "bottom-24 left-8 md:left-16 -translate-x-1/2 translate-y-1/2",
           "bottom-24 right-8 md:right-16 translate-x-1/2 translate-y-1/2",
         ].map((pos) => (
@@ -75,13 +71,7 @@ const Hero = ({ data }: { data: HeroData }) => {
 
       <div className="section-inner relative z-10 flex flex-col items-center text-center">
         <Reveal>
-          <div className="mx-auto flex max-w-4xl flex-col items-center">
-            {badge && (
-              <div className="mb-8 inline-flex items-center gap-2 border border-primary/15 bg-white/40 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-primary backdrop-blur-sm">
-                {badge}
-              </div>
-            )}
-
+          <div className="mx-auto flex max-w-4xl flex-col items-center pt-12">
             <h1
               id="hero-heading"
               data-split
@@ -99,15 +89,15 @@ const Hero = ({ data }: { data: HeroData }) => {
 
             <div className="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center">
               <Button
-                href={primary_cta.href}
-                label={primary_cta.label}
+                href={primary_cta?.href ?? "#contact"}
+                label={primary_cta?.label ?? "Get in touch"}
                 variant="primary"
                 showArrow
                 className="text-background"
               />
               <Button
-                href={secondary_cta.href}
-                label={secondary_cta.label}
+                href={secondary_cta?.href ?? "#services"}
+                label={secondary_cta?.label ?? "Explore services"}
                 variant="outline"
                 showArrow
               />
@@ -129,12 +119,12 @@ const Hero = ({ data }: { data: HeroData }) => {
         </Reveal>
 
         {/* Image collage */}
-        {collage.length > 0 && (
+        {HERO_IMAGES.length > 0 && (
           <div
             aria-hidden="true"
             className="relative mx-auto mt-16 h-75 w-full max-w-6xl sm:mt-24 sm:h-125 md:h-175"
           >
-            {collage.map((src, i) => (
+            {HERO_IMAGES.map((src, i) => (
               <div
                 key={`${src}-${i}`}
                 className={`absolute shadow-2xl transition-transform duration-300 hover:z-50! hover:scale-105 ${

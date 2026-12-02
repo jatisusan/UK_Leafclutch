@@ -12,7 +12,10 @@ const Testimonials = ({ data }: { data: TestimonialsData }) => {
       className="section-padding"
     >
       <div className="section-inner">
-        <SectionHeading badge="Testimonials" title={data.heading} />
+        <SectionHeading
+          badge="Testimonials"
+          title={data.heading ?? "Testimonials"}
+        />
         <TestimonialList testimonialItems={data.items} />
       </div>
     </section>

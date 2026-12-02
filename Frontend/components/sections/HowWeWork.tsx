@@ -14,7 +14,7 @@ const HowWeWork = ({ data }: { data: ProcessData }) => {
           subtitle={data.intro || undefined}
         />
 
-        <StageCards stages={data.stages} />
+        {data.stages?.length ? <StageCards stages={data.stages} /> : null}
       </div>
     </section>
   );

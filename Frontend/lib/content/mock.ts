@@ -1,307 +1,254 @@
-import type { LandingPage, SiteSettings } from "@/types/content";
+import type { Landing, LegalPage, SiteSettings } from "@/lib/api/types";
 
-const LOREM =
-  "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.";
-
-const placeholderImage = {
+const PLACEHOLDER_IMAGE = {
+  id: "00000000-0000-4000-8000-000000000101",
   url: "/hero-bg.webp",
-  alt: "Placeholder image",
+  alt: "Placeholder project image",
   width: 1600,
   height: 1000,
 };
 
-export const mockLanding: LandingPage = {
-  type: "landing",
-  path: "/",
-  revision: 1,
-  published_at: null,
+const SOFTWARE_CATEGORY_ID = "00000000-0000-4000-8000-000000000001";
+
+export const mockLanding: Landing = {
   seo: {
-    title: "Placeholder title",
-    description: "Placeholder description",
-    og_image: null,
-    noindex: false,
+    meta_title: "Placeholder page title",
+    meta_description: "Placeholder page description.",
+    default_social_image_media_id: null,
   },
   sections: [
     {
       key: "hero",
-      type: "hero",
-      nav_label: null,
-      data: {
-        eyebrow: null,
-        heading: "Leafclutch Technologies",
-        body: LOREM,
-        primary_cta: { label: "Discuss your project", href: "#contact" },
-        secondary_cta: { label: "See our work", href: "#work" },
+      position: 1,
+      payload: {
+        section_key: "hero",
+        headline: "Placeholder headline",
+        introduction: "Placeholder introduction.",
+        primary_action: {
+          label: "Placeholder primary action",
+          href: "#contact",
+        },
+        secondary_action: {
+          label: "Placeholder secondary action",
+          href: "#work",
+        },
+        media_id: null,
       },
     },
     {
-      key: "proof",
-      type: "proof_figures",
-      nav_label: null,
-      data: {
-        items: [
-          { value: "50", suffix: "+", label: "Projects completed" },
-          { value: "100", suffix: "+", label: "Clients served" },
-          { value: "10", suffix: "+", label: "Team members" },
-        ],
-      },
+      key: "proof_figures",
+      position: 2,
+      payload: { section_key: "proof_figures", heading: null },
     },
     {
       key: "services",
-      type: "service_groups",
-      nav_label: "Services",
-      data: {
-        heading: "What we do",
-        intro: "One short sentence about what we do.",
-        nav_label: "Services",
-        groups: [
-          {
-            title: "Software",
-            items: [
-              {
-                title: "Custom software",
-                summary: "Placeholder outcome-led summary.",
-              },
-              {
-                title: "Workflow automation",
-                summary: "Placeholder outcome-led summary.",
-              },
-            ],
-          },
-          {
-            title: "Websites",
-            items: [
-              {
-                title: "Business websites",
-                summary: "Placeholder outcome-led summary.",
-              },
-              {
-                title: "Web applications",
-                summary: "Placeholder outcome-led summary.",
-              },
-            ],
-          },
-          {
-            title: "Marketing and design",
-            items: [
-              {
-                title: "Digital marketing",
-                summary: "Placeholder outcome-led summary.",
-              },
-              {
-                title: "Graphic design",
-                summary: "Placeholder outcome-led summary.",
-              },
-            ],
-          },
-        ],
+      position: 3,
+      payload: {
+        section_key: "services",
+        heading: null,
+        introduction: "Placeholder services introduction.",
       },
     },
     {
-      key: "not-sure",
-      type: "not_sure",
-      nav_label: null,
-      data: {
-        heading: "Not sure what you need?",
-        body: "Tell us what you're trying to fix and we'll point you the right way.",
-        cta: { label: "Tell us about it", href: "#contact" },
+      key: "not_sure",
+      position: 4,
+      payload: {
+        section_key: "not_sure",
+        heading: "Placeholder prompt heading",
+        body: "Placeholder prompt text.",
+        action: { label: "Placeholder action", href: "#contact" },
       },
     },
     {
-      key: "work",
-      type: "featured_work",
-      nav_label: "Work",
-      data: {
-        heading: "Featured Work",
-        intro: null,
-        nav_label: "Work",
-        items: [
-          {
-            id: "project-one",
-            title: "Project one",
-            client: null,
-            client_need: "Placeholder need",
-            built: "Placeholder work",
-            technologies: ["Next.js", "Python"],
-            result: null,
-            images: [placeholderImage],
-          },
-          {
-            id: "project-two",
-            title: "Project two",
-            client: null,
-            client_need: "Placeholder need",
-            built: "Placeholder work",
-            technologies: [],
-            result: null,
-            images: [placeholderImage],
-          },
-          {
-            id: "project-three",
-            title: "Project three",
-            client: null,
-            client_need: "Placeholder need",
-            built: "Placeholder work",
-            result: null,
-            images: [],
-          },
-        ],
+      key: "featured_work",
+      position: 5,
+      payload: {
+        section_key: "featured_work",
+        heading: null,
+        introduction: null,
       },
     },
     {
-      key: "process",
-      type: "how_we_work",
-      nav_label: "How we work",
-      data: {
-        heading: "How we work",
-        intro: "From first call to handover.",
-        nav_label: "How we work",
+      key: "how_we_work",
+      position: 6,
+      payload: {
+        section_key: "how_we_work",
+        heading: null,
+        introduction: "Placeholder process introduction.",
         stages: [
-          { title: "Discovery", body: LOREM },
-          { title: "Planning", body: LOREM },
-          { title: "Development", body: LOREM },
-          { title: "Handover", body: LOREM },
+          {
+            title: "Placeholder stage one",
+            body: "Placeholder stage description.",
+          },
         ],
-        assurances: [
-          { title: "You own the code", body: LOREM },
-          { title: "Security", body: LOREM },
-          { title: "UK-hours contact", body: LOREM },
-        ],
+        code_ownership_note: null,
+        security_note: null,
+        uk_hours_note: null,
       },
     },
     {
       key: "about",
-      type: "about",
-      nav_label: "About",
-      data: {
-        heading: "Built in Nepal, for UK businesses",
-        body: [
-          "We're a development team in Nepal. We work UK hours and keep you updated in plain English, from first call to handover.",
-          "Placeholder paragraph two.",
-        ],
-        nav_label: "About",
-        image: null,
+      position: 7,
+      payload: {
+        section_key: "about",
+        heading: null,
+        body: "Placeholder about text.",
+        media_id: null,
       },
     },
     {
       key: "testimonials",
-      type: "testimonials",
-      nav_label: null,
-      data: {
-        heading: "What clients say",
-        items: [
-          {
-            id: "t1",
-            quote: "This is a placeholder testimonial.",
-            name: "John Doe",
-            role: "CEO",
-            company: "Acme Inc.",
-          },
-          {
-            id: "t2",
-            quote: "Another placeholder testimonial, with the name withheld.",
-            name: null,
-            role: null,
-            company: null,
-          },
-        ],
+      position: 8,
+      payload: {
+        section_key: "testimonials",
+        heading: null,
+        introduction: null,
       },
     },
     {
       key: "faqs",
-      type: "faqs",
-      nav_label: null,
-      data: {
-        heading: "Frequently asked questions",
-        items: [
-          {
-            question: "Placeholder question one?",
-            answer: "Placeholder answer.",
-          },
-          {
-            question: "Placeholder question two?",
-            answer: "Placeholder answer.",
-          },
-          {
-            question: "Placeholder question three?",
-            answer: "Placeholder answer.",
-          },
-          {
-            question: "Placeholder question four?",
-            answer: "Placeholder answer.",
-          },
-          {
-            question: "Placeholder question five?",
-            answer: "Placeholder answer.",
-          },
-        ],
+      position: 9,
+      payload: {
+        section_key: "faqs",
+        heading: null,
+        introduction: "Placeholder FAQs introduction.",
       },
     },
     {
       key: "contact",
-      type: "contact",
-      nav_label: "Contact",
-      data: {
-        heading: "Tell us about your project",
-        body: "One short line about getting in touch.",
-        nav_label: "Contact",
-        next_steps: [
-          {
-            title: "We reply within 1 UK working day",
-            body: "A real person reads every enquiry.",
-          },
-          {
-            title: "A short first call",
-            body: "We talk through what you need.",
-          },
-        ],
-        privacy_note: {
-          text: "We only use your details to reply to your enquiry.",
-          link_label: "Privacy notice",
-        },
-        form: {
-          services: [
-            "Custom software",
-            "Workflow automation",
-            "Business websites",
-            "Web applications",
-            "Digital marketing",
-            "Graphic design",
-          ],
-        },
+      position: 10,
+      payload: {
+        section_key: "contact",
+        heading: null,
+        introduction: "Placeholder contact introduction.",
+        response_time_text: null,
+        what_happens_next: null,
+        calendar_link: null,
       },
+    },
+  ],
+  services: [
+    {
+      category: {
+        id: SOFTWARE_CATEGORY_ID,
+        slug: "placeholder-category",
+        name: "Placeholder service category",
+        description: "Placeholder category description.",
+      },
+      items: [
+        {
+          id: "00000000-0000-4000-8000-000000000011",
+          slug: "placeholder-service",
+          title: "Placeholder service 1",
+          short_description: "Placeholder service summary.",
+        },
+        {
+          id: "00000000-0000-4000-8000-000000000012",
+          slug: "placeholder-service",
+          title: "Placeholder service 2",
+          short_description: "Placeholder service summary.",
+        },
+      ],
+    },
+  ],
+  featured_projects: [
+    {
+      id: "00000000-0000-4000-8000-000000000021",
+      slug: "placeholder-project",
+      title: "Placeholder project",
+      client_need: "Placeholder client need.",
+      work_done: "Placeholder work completed.",
+      result: null,
+      technologies: ["Placeholder technology"],
+      category: null,
+      media: [{ role: "cover", media: PLACEHOLDER_IMAGE }],
+    },
+  ],
+  proof_figures: [
+    {
+      id: "00000000-0000-4000-8000-000000000041",
+      value: "10+",
+      label: "Products",
+      context: "Placeholder context.",
+    },
+  ],
+  testimonials: [
+    {
+      id: "00000000-0000-4000-8000-000000000051",
+      quote: "Placeholder testimonial quote.",
+      attribution_name: "Placeholder attribution",
+      attribution_role: null,
+      attribution_organisation: null,
+    },
+  ],
+  client_logos: [],
+  faqs: [
+    {
+      id: "00000000-0000-4000-8000-000000000031",
+      question: "Placeholder question?",
+      answer: "Placeholder answer.",
     },
   ],
 };
 
-export const mockSettings = {
-  revision: 1,
-  data: {
-    contact: {
-      email: "hello@example.com",
-      phone: "+442079460958",
-      hours: { summary: "Mon to Fri, 9am to 5pm", timezone: "Europe/London" },
+export const mockSettings: SiteSettings = {
+  legal_name: "Placeholder legal name",
+  country_of_incorporation: "Placeholder country",
+  geographic_address: "Placeholder address",
+  contact_email: "hello@example.com",
+  phone: null,
+  working_hours: [],
+  footer_links: [
+    { label: "Services", href: "#services" },
+    { label: "Work", href: "#work" },
+    { label: "About", href: "#about" },
+    { label: "Contact", href: "#contact" },
+  ],
+  legal_pages: [
+    {
+      key: "privacy",
+      slug: "privacy",
+      title: "Privacy Notice",
+      path: "/privacy",
     },
+    {
+      key: "cookies",
+      slug: "cookies",
+      title: "Cookie Policy",
+      path: "/cookies",
+    },
+    {
+      key: "terms",
+      slug: "terms",
+      title: "Terms and Conditions",
+      path: "/terms",
+    },
+    {
+      key: "accessibility",
+      slug: "accessibility",
+      title: "Accessibility",
+      path: "/accessibility",
+    },
+  ],
+  privacy_notice: null,
+  seo_defaults: {
+    meta_title: "Placeholder site title",
+    meta_description: "Placeholder site description.",
+    default_social_image_media_id: null,
   },
-} as SiteSettings;
+};
 
-
-export const mockPrivacy = {
-  key: "privacy",
-  slug: "privacy",
-  title: "Privacy notice",
-  version_number: 1,
-  effective_on: "2026-12-01",
-  body: `
+export const mockLegalPages: LegalPage[] = [
+  {
+    key: "privacy",
+    slug: "privacy",
+    title: "Privacy Notice",
+    body: `
 This notice explains what personal information LeafClutch Technologies collects when you use this website or send us an enquiry, what we do with it, and what your rights are. We've tried to keep it plain. If something isn't clear, email us and we'll explain.
 
 ## Who we are
 
-This website is run by **[Legal company name]**, trading as LeafClutch. We're a software development company based in [City], Nepal, and we work with clients in the United Kingdom.
-
-- **Registered address:** [Geographic address]
-- **Registration number:** [Registration number, registry]
-- **Email for privacy questions:** [privacy@example.co.uk]
+This website is run by Leafclutch Technologies.
 
 For the purposes of UK data protection law, we are the data controller for the information described below.
 
@@ -318,73 +265,32 @@ If you use the contact form, we collect:
 - the page you sent the form from
 
 We don't ask for anything else, and we don't add you to a marketing list. Please don't put sensitive details in your message, such as health information or passwords.
-
-### When you just visit the site
-
-We use Plausible Analytics to count visits. It doesn't use cookies and doesn't build a profile of you. We see things like which pages were viewed, roughly which country the visit came from, and what type of device was used. We can't tell who you are from it.
-
-Our hosting provider and Cloudflare also process technical data such as your IP address when you load the site. This is needed to deliver the pages and to keep the site secure.
-
-### Spam protection
-
-The enquiry form uses Cloudflare Turnstile to check that a person is sending it. Turnstile may look at details about your browser and connection to do this. Cloudflare explains how in its own privacy policy.
-
-## Why we use your information
-
-| What we do | Why | Our legal basis |
-|---|---|---|
-| Read and reply to your enquiry | You asked us to get in touch | Our legitimate interests in answering business enquiries |
-| Keep a record of enquiries | So we can follow up and show what we've discussed | Legitimate interests |
-| Protect the form from spam and abuse | Keeps the site working and our inbox usable | Legitimate interests |
-| Count visits with Plausible | Helps us see which pages are useful | Legitimate interests |
-| Meet legal obligations | For example, responding to a lawful request | Legal obligation |
-
-Where we rely on legitimate interests, we've considered whether they're outweighed by your rights, and we don't think they are for what's described here.
-
-## Who we share it with
-
-We don't sell your information. We use a small number of providers to run the site, and they only handle data on our instructions:
-
-- **Hosting and database:** [Hosting provider], [Database provider]
-- **Email delivery:** Resend, which sends our confirmation to you and the alert to our team
-- **Security and spam protection:** Cloudflare
-- **Analytics:** Plausible Analytics
-
-We may also share information if the law requires it, or to protect our rights.
-
-## Sending information outside the UK
-
-Our team is in Nepal, so your enquiry will be read there. Nepal doesn't have a UK adequacy decision, so we use [safeguard, for example the UK International Data Transfer Agreement] and limit access to the people who need it to reply. Some of our providers also process data in other countries, and we check that they have suitable protections in place.
-
-## How long we keep it
-
-- **Enquiries:** [12 months] after our last contact with you, then we delete them. If your enquiry becomes a project, we'll keep what we need under our client agreement and tell you how long.
-- **Analytics:** Plausible keeps only aggregated figures, not personal records.
-- **Server logs:** [30 days].
-
-## Your rights
-
-Under UK data protection law you can ask us to:
-
-1. tell you what information we hold about you and give you a copy
-2. correct anything that's wrong
-3. delete your information
-4. limit how we use it
-5. stop using it where we rely on legitimate interests
-6. move it to another service in a usable format, in some cases
-
-To use any of these, email [privacy@example.co.uk]. We'll reply within one month. We may need to check who you are first.
-
-## Complaints
-
-Please talk to us first, because we'd like the chance to put things right. You can also complain to the UK regulator, the Information Commissioner's Office (ICO), at [ico.org.uk](https://ico.org.uk) or on 0303 123 1113.
-
-## Cookies
-
-We don't set non-essential cookies without your consent. For details, see our [cookie information](/cookies).
-
-## Changes to this notice
-
-If we change this notice in a way that matters, we'll update the date at the top of the page. Older versions are available if you ask.
 `,
-}
+    version_number: 1,
+    effective_on: "2026-01-01",
+  },
+  {
+    key: "cookies",
+    slug: "cookies",
+    title: "Cookie Policy",
+    body: "Placeholder legal page content.",
+    version_number: 1,
+    effective_on: "2026-01-01",
+  },
+  {
+    key: "terms",
+    slug: "terms",
+    title: "Terms and Conditions",
+    body: "Placeholder legal page content.",
+    version_number: 1,
+    effective_on: "2026-01-01",
+  },
+  {
+    key: "accessibility",
+    slug: "accessibility",
+    title: "Accessibility",
+    body: "Placeholder legal page content.",
+    version_number: 1,
+    effective_on: "2026-01-01",
+  },
+];

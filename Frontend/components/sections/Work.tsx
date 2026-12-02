@@ -3,7 +3,7 @@ import { WorkData } from "@/types/content";
 import SectionHeading from "../ui/SectionHeading";
 
 const Work = ({ data }: { data: WorkData }) => {
-  const { heading, intro, nav_label, items } = data;
+  const { heading, intro, items } = data;
   if (items.length === 0) return null;
 
   return (

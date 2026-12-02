@@ -81,7 +81,7 @@ const TestimonialList = ({
             >
               {testimonialItems.map((item, index) => (
                 <article
-                  key={`${setIndex}-${item.name}-${index}`}
+                  key={`${setIndex}-${item.attribution_name}-${index}`}
                   className="flex w-[min(85vw,24rem)] shrink-0 flex-col rounded-2xl border border-primary/10 bg-white p-6 shadow-sm sm:p-8"
                 >
                   <div aria-hidden="true" className="flex gap-1 text-accent">
@@ -103,10 +103,10 @@ const TestimonialList = ({
                     <UserIcon size={32} />
                     <div className="min-w-0">
                       <p className="font-jakarta font-semibold text-primary">
-                        {item.name}
+                        {item.attribution_name}
                       </p>
                       <p className="text-sm leading-relaxed text-text-medium">
-                        {item.role}, {item.company}
+                        {item.attribution_role}, {item.attribution_organisation}
                       </p>
                     </div>
                   </div>

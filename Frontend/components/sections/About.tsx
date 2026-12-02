@@ -21,7 +21,7 @@ const rightPoints = [
 ];
 
 export default function About({ data }: { data: AboutData }) {
-  const { heading, body, image } = data;
+  const { heading, body } = data;
 
   const root = useRef<HTMLElement>(null);
 
@@ -92,7 +92,7 @@ export default function About({ data }: { data: AboutData }) {
           {/* Image box: absolute + centred only when motion is allowed */}
           <div className="relative h-[38vh] w-full overflow-hidden rounded-3xl motion-safe:absolute motion-safe:left-1/2 motion-safe:top-8 motion-safe:-translate-x-1/2 md:h-[52vh] md:w-[60vw] md:motion-safe:top-[65%] md:motion-safe:-translate-y-1/2">
             <Image
-              src={image?.url ?? aboutImg}
+              src={aboutImg}
               alt="The LeafClutch team"
               fill
               sizes="(min-width: 768px) 60vw, 100vw"

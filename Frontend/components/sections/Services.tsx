@@ -42,7 +42,7 @@ const Services = ({ data }: { data: ServicesData }) => {
                 key={`${group.title}-${index}`}
                 className="overflow-hidden rounded-2xl border border-primary/10 bg-white shadow-sm"
               >
-                <div className="flex h-32 items-center justify-center bg-glacier-blue/10 sm:h-36">
+                <div className="flex h-32 items-center justify-center bg-ice-blue/10 sm:h-36">
                   {icon && (
                     <Image
                       src={icon.src}
