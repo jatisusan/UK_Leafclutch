@@ -5,9 +5,10 @@ import ContactForm from "../ui/ContactForm";
 type Props = {
   data: ContactData;
   contact: SiteSettings["data"]["contact"];
+  privacyNotice: SiteSettings["data"]["privacy_notice"];
 };
 
-const Contact = ({ data, contact }: Props) => {
+const Contact = ({ data, contact, privacyNotice }: Props) => {
   const { heading, body, form } = data;
   const responseTime = data.response_time_text;
   const whatHappensNext = data.what_happens_next;
@@ -41,7 +42,9 @@ const Contact = ({ data, contact }: Props) => {
 
         <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
           <ContactForm
-            services={form.services.map((service) => service.label)}
+            services={form.services}
+            privacyNotice={privacyNotice}
+            contactEmail={contact.email}
           />
         </div>
 

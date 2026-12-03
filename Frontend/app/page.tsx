@@ -35,7 +35,13 @@ function renderSection(section: Section, settings: SiteSettings) {
     case "faqs":
       return <Faq data={section.data} />;
     case "contact":
-      return <Contact data={section.data} contact={settings.data.contact} />;
+      return (
+        <Contact
+          data={section.data}
+          contact={settings.data.contact}
+          privacyNotice={settings.data.privacy_notice}
+        />
+      );
   }
 }
 
