@@ -9,9 +9,10 @@ const FeaturedWorkList = ({ projects }: { projects: WorkItem[] }) => {
   const [openId, setOpenId] = useState<string | null>(null);
 
   return (
-    <ul className="border-t border-neutral-300">
+    <ul className="border-t border-neutral-300 mt-8">
       {projects.map((p) => {
         const open = openId === p.id;
+        const coverImage = p.images.find((image) => image.role === "cover");
 
         return (
           <Reveal key={p.id}>
@@ -64,7 +65,7 @@ const FeaturedWorkList = ({ projects }: { projects: WorkItem[] }) => {
                         </p>
                         {p.result && (
                           <p>
-                            <span className="block text-sm font-medium uppercase tracking-wide">
+                            <span className="block text-sm text-accent font-jakarta font-medium uppercase tracking-wide">
                               Result
                             </span>
                             {p.result}
@@ -83,8 +84,8 @@ const FeaturedWorkList = ({ projects }: { projects: WorkItem[] }) => {
                   }`}
                 >
                   <Image
-                    src={p.images?.[0]?.url ?? "/hero-bg.webp"}
-                    alt={p.images?.[0]?.alt ?? "Project Image"}
+                    src={coverImage?.url ?? "/hero-bg.webp"}
+                    alt={coverImage?.alt ?? "Project Image"}
                     fill
                     sizes="(min-width: 640px) 50vw, 100vw"
                     className="object-cover"

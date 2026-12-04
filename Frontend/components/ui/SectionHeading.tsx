@@ -45,7 +45,7 @@ const SectionHeading = ({
         {subtitle && (
           <p
             data-reveal
-            className="mt-4 text-lg leading-relaxed text-text-medium"
+            className={`mt-4 text-lg leading-relaxed ${mode === "light" ? "text-text-medium" : "text-text-light"}`}
           >
             {subtitle}
           </p>

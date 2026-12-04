@@ -7,6 +7,7 @@ type RequestOptions = {
   body?: unknown;
   next?: { revalidate?: number | false; tags?: string[] };
   signal?: AbortSignal;
+  sameOrigin?: boolean;
 };
 
 export async function apiFetch<T>(
@@ -16,7 +17,8 @@ export async function apiFetch<T>(
   let res: Response;
 
   try {
-    res = await fetch(`${API_BASE_URL}${path}`, {
+    const url = options.sameOrigin ? path : `${API_BASE_URL}${path}`;
+    res = await fetch(url, {
       method: options.method ?? "GET",
       headers: {
         Accept: "application/json",

@@ -4,6 +4,7 @@ import "./globals.css";
 import { navigationLinks } from "@/constants/navigation";
 import Header from "@/components/sections/Header";
 import Footer from "@/components/sections/Footer";
+import { Toaster } from "react-hot-toast";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -22,6 +23,7 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
+
   return (
     <html
       lang="en-GB"
@@ -31,6 +33,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Header navigationLinks={navigationLinks} />
         {children}
         <Footer />
+        <Toaster position="top-right" />
       </body>
     </html>
   );

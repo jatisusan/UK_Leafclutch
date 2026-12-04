@@ -7,6 +7,7 @@ import { SyntheticEvent, useRef, useState } from "react";
 import { submitEnquiry } from "@/lib/content/enquiries";
 import type { ServiceOption, SiteSettings } from "@/types/content";
 import { ApiError } from "@/lib/api/errors";
+import toast from "react-hot-toast";
 
 const OTHER_SERVICE = "other";
 const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
@@ -44,10 +45,13 @@ export default function ContactForm({
   const [fieldErrors, setFieldErrors] = useState<
     Partial<Record<FieldName, string>>
   >({});
-  const [feedback, setFeedback] = useState("");
-  const [isError, setIsError] = useState(false);
+
   const turnstileRef = useRef<TurnstileInstance | null>(null);
   const turnstileContainerRef = useRef<HTMLDivElement | null>(null);
+
+  function showSubmissionError(message: string) {
+    toast.error(message);
+  }
 
   async function handleSubmit(event: SyntheticEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -56,49 +60,63 @@ export default function ContactForm({
 
     const form = event.currentTarget;
     const formData = new FormData(form);
+
     const name = formData.get("name")?.toString().trim() ?? "";
     const email = formData.get("email")?.toString().trim() ?? "";
     const company = formData.get("company")?.toString().trim() ?? "";
     const message = formData.get("message")?.toString().trim() ?? "";
     const honeypot = formData.get("honeypot")?.toString() ?? "";
+
     const errors: Partial<Record<FieldName, string>> = {};
 
-    if (!name) errors.name = "Enter your name.";
-    else if (name.length > 200)
+    // Name validation
+    if (!name) {
+      errors.name = "Enter your name.";
+    } else if (name.length > 200) {
       errors.name = "Name must be 200 characters or fewer.";
-    else if (/[\u0000-\u001f\u007f]/.test(name)) {
+    } else if (/[\u0000-\u001f\u007f]/.test(name)) {
       errors.name = "Name cannot contain control characters.";
     }
 
+    // Email validation
     const emailInput = form.elements.namedItem("email");
     const hasInvalidEmailFormat =
       emailInput instanceof HTMLInputElement &&
       emailInput.validity.typeMismatch;
-    if (!email) errors.email = "Enter your email address.";
-    else if (email.length > 320) {
+
+    if (!email) {
+      errors.email = "Enter your email address.";
+    } else if (email.length > 320) {
       errors.email = "Email must be 320 characters or fewer.";
     } else if (hasInvalidEmailFormat) {
       errors.email = "Enter a valid email address.";
     }
 
+    // Company validation
     if (company.length > 200) {
       errors.company = "Company must be 200 characters or fewer.";
     }
-    if (!message) errors.message = "Enter a message.";
-    else if (message.length > 5000) {
+
+    // Message validation
+    if (!message) {
+      errors.message = "Enter a message.";
+    } else if (message.length > 5000) {
       errors.message = "Message must be 5,000 characters or fewer.";
     }
+
+    // Consent validation
     if (formData.get("consent") !== "on") {
       errors.consent = "Consent is required to send your enquiry.";
     }
+
+    // Turnstile validation
     if (!honeypot && !turnstileToken) {
       errors.turnstile_token = "Complete the spam check before sending.";
     }
 
     setFieldErrors(errors);
-    setFeedback("");
-    setIsError(false);
 
+    // Focus the first invalid field
     const firstInvalidField = FIELD_ORDER.find((field) => errors[field]);
     if (firstInvalidField) {
       if (firstInvalidField === "turnstile_token") {
@@ -111,6 +129,7 @@ export default function ContactForm({
     }
 
     setIsSubmitting(true);
+
     try {
       const selectedService = formData.get("service")?.toString();
 
@@ -130,10 +149,7 @@ export default function ContactForm({
         turnstile_token: turnstileToken,
       });
 
-      setFeedback(
-        "Thanks, your enquiry has been received.",
-      );
-      setIsError(false);
+      toast.success("Thank you. Your enquiry has been received.");
       setFieldErrors({});
       form.reset();
       setTurnstileToken("");
@@ -148,35 +164,46 @@ export default function ContactForm({
         }
         setFieldErrors(serverErrors);
 
+        // Display API-level errors
         switch (error.code) {
           case "network_error":
-            setFeedback(
+            showSubmissionError(
               "Unable to connect. Please check your internet connection.",
             );
             break;
+
           case "rate_limited":
-            setFeedback(
+            showSubmissionError(
               "Too many enquiries have been sent. Please try again later.",
             );
             break;
+
           case "privacy_notice_changed":
-            setFeedback(
+            showSubmissionError(
               "The privacy notice has changed. Please refresh and try again.",
             );
             break;
+
           case "turnstile_failed":
-            setFeedback("The spam check failed. Please complete it again.");
+            showSubmissionError(
+              "The spam check failed. Please complete it again.",
+            );
             break;
+
           case "dependency_unavailable":
-            setFeedback("The enquiry service is temporarily unavailable.");
+            showSubmissionError(
+              "The enquiry service is temporarily unavailable.",
+            );
             break;
+
           default:
-            setFeedback("We couldn't send your enquiry. Please try again.");
+            showSubmissionError(
+              "We couldn't send your enquiry. Please try again.",
+            );
         }
       } else {
-        setFeedback("An unexpected error occurred. Please try again.");
+        showSubmissionError("An unexpected error occurred. Please try again.");
       }
-      setIsError(true);
       setTurnstileToken("");
       turnstileRef.current?.reset();
     } finally {
@@ -190,7 +217,6 @@ export default function ContactForm({
       onSubmit={handleSubmit}
       onChange={() => {
         setFieldErrors({});
-        setFeedback("");
       }}
       className="relative space-y-8 rounded-2xl px-4 sm:pl-8"
     >
@@ -406,10 +432,9 @@ export default function ContactForm({
               onExpire={() => setTurnstileToken("")}
               onError={() => {
                 setTurnstileToken("");
-                setFeedback(
+                toast.error(
                   "Spam protection couldn't be loaded. Please try again.",
                 );
-                setIsError(true);
               }}
             />
           </div>
@@ -439,28 +464,6 @@ export default function ContactForm({
           <ArrowUpRightIcon size={18} className="text-white" />
         </span>
       </button>
-
-      {feedback && (
-        <div
-          role={isError ? "alert" : "status"}
-          aria-live={isError ? "assertive" : "polite"}
-          className="text-sm text-white"
-        >
-          <p>{feedback}</p>
-          {isError && (
-            <p className="mt-1">
-              You can also email us at{" "}
-              <a
-                className="underline underline-offset-2"
-                href={`mailto:${contactEmail}`}
-              >
-                {contactEmail}
-              </a>
-              .
-            </p>
-          )}
-        </div>
-      )}
 
       {!privacyNotice && (
         <p className="text-sm text-text-light">
