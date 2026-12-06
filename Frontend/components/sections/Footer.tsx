@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { cacheLife } from "next/cache";
 import { getLandingPage, getSettings } from "@/lib/content/index";
+import footerLogo from "@/assets/footer-logo.png";
 
 async function getCurrentYear() {
   "use cache";
@@ -21,6 +22,8 @@ const Footer = async () => {
   const serviceItems =
     services?.data.groups.flatMap((group) => group.items) ?? [];
   const { company, footer_links, legal_pages } = settings.data;
+
+  console.log("Footer settings:", settings.data);
 
   return (
     <footer className="relative isolate overflow-hidden bg-primary text-white">
@@ -44,7 +47,7 @@ const Footer = async () => {
               className="inline-flex min-h-11 items-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
             >
               <Image
-                src="/footer-logo.png"
+                src={footerLogo}
                 alt="LeafClutch Technologies"
                 width={448}
                 height={168}

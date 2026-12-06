@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-async function LegalPageContent({ params }: Props) {
+export async function LegalPageContent({ params }: Props) {
   const { slug } = await params;
   const legalPage = await findLegalPage(slug);
 

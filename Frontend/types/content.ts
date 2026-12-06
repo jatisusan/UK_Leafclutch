@@ -53,6 +53,7 @@ export interface ServiceItem {
   id: string;
   title: string;
   summary: string;
+  icon?: MediaImage | null;
 }
 
 export interface ServiceGroup {

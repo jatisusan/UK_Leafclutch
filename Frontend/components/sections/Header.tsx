@@ -2,6 +2,7 @@ import Link from "next/link";
 import MobileNavigation from "./MobileNavigation";
 import Image from "next/image";
 import { Link as NavigationLink } from "@/types/content";
+import navLogo from "@/assets/nav-logo.png"
 
 interface HeaderProps {
   navigationLinks: NavigationLink[];
@@ -18,7 +19,7 @@ const Header = ({ navigationLinks }: HeaderProps) => {
           className="flex shrink-0 flex-col"
         >
           <Image
-            src={"/nav-logo.png"}
+            src={navLogo}
             alt={"Leafclutch Technologies logo"}
             width={120}
             height={60}

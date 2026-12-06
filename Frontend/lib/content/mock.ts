@@ -132,7 +132,7 @@ export const mockLanding: Landing = {
       category: {
         id: SOFTWARE_CATEGORY_ID,
         slug: "placeholder-category",
-        name: "Placeholder service category",
+        name: "Placeholder category",
         description: "Placeholder category description.",
       },
       items: [
@@ -150,6 +150,72 @@ export const mockLanding: Landing = {
         },
       ],
     },
+    {
+      category: {
+        id: SOFTWARE_CATEGORY_ID,
+        slug: "placeholder-category",
+        name: "Placeholder category",
+        description: "Placeholder category description.",
+      },
+      items: [
+        {
+          id: "00000000-0000-4000-8000-000000000013",
+          slug: "placeholder-service",
+          title: "Placeholder service 1",
+          short_description: "Placeholder service summary.",
+        },
+        {
+          id: "00000000-0000-4000-8000-000000000014",
+          slug: "placeholder-service",
+          title: "Placeholder service 2",
+          short_description: "Placeholder service summary.",
+        },
+      ],
+    },
+    {
+      category: {
+        id: SOFTWARE_CATEGORY_ID,
+        slug: "placeholder-category",
+        name: "Placeholder category",
+        description: "Placeholder category description.",
+      },
+      items: [
+        {
+          id: "00000000-0000-4000-8000-000000000015",
+          slug: "placeholder-service",
+          title: "Placeholder service 1",
+          short_description: "Placeholder service summary.",
+        },
+        {
+          id: "00000000-0000-4000-8000-000000000016",
+          slug: "placeholder-service",
+          title: "Placeholder service 2",
+          short_description: "Placeholder service summary.",
+        },
+      ],
+    },
+    {
+      category: {
+        id: SOFTWARE_CATEGORY_ID,
+        slug: "placeholder-category",
+        name: "Placeholder category",
+        description: "Placeholder category description.",
+      },
+      items: [
+        {
+          id: "00000000-0000-4000-8000-000000000017",
+          slug: "placeholder-service",
+          title: "Placeholder service 1",
+          short_description: "Placeholder service summary.",
+        },
+        {
+          id: "00000000-0000-4000-8000-000000000018",
+          slug: "placeholder-service",
+          title: "Placeholder service 2",
+          short_description: "Placeholder service summary.",
+        },
+      ],
+    },
   ],
   featured_projects: [
     {
@@ -161,7 +227,7 @@ export const mockLanding: Landing = {
       result: null,
       technologies: ["Placeholder technology"],
       category: null,
-      media: [{ role: "cover", media: PLACEHOLDER_IMAGE }],
+      media: [{ role: "screenshot", media: PLACEHOLDER_IMAGE }],
     },
   ],
   proof_figures: [

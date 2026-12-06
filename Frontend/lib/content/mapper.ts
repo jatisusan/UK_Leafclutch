@@ -107,6 +107,7 @@ function mapSection(
             id: item.id,
             title: item.title,
             summary: item.short_description,
+            icon: item.icon ? mapMedia(item.icon) : null,
           })),
         })),
       };

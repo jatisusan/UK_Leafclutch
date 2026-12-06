@@ -61,7 +61,7 @@ const FeaturedWorkList = ({ projects }: { projects: WorkItem[] }) => {
                           <span className="block text-sm text-accent font-jakarta font-medium uppercase tracking-wide">
                             Tech Stack
                           </span>
-                          {p.technologies}
+                          {p.technologies.join(", ")}
                         </p>
                         {p.result && (
                           <p>
@@ -84,7 +84,7 @@ const FeaturedWorkList = ({ projects }: { projects: WorkItem[] }) => {
                   }`}
                 >
                   <Image
-                    src={coverImage?.url ?? "/hero-bg.webp"}
+                    src={coverImage?.url ?? "/placeholder.webp"}
                     alt={coverImage?.alt ?? "Project Image"}
                     fill
                     sizes="(min-width: 640px) 50vw, 100vw"

@@ -37,8 +37,11 @@ export default function About({ data }: { data: AboutData }) {
             end: "bottom center",
             scrub: 1.5,
             pin: true,
+
           },
         });
+
+
 
         tl.to(".will-fade", {
           opacity: 0,
@@ -76,7 +79,7 @@ export default function About({ data }: { data: AboutData }) {
           id="about-heading"
           className="will-fade mb-8 text-center text-5xl font-bold md:text-7xl"
         >
-          About LeafClutch
+          About Leafclutch
         </h2>
 
         <div className="relative flex flex-col gap-10 md:flex-row md:justify-between">

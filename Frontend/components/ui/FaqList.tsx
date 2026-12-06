@@ -11,11 +11,11 @@ const FaqList = ({ faqItems }: { faqItems: FaqItem[] }) => {
     <div className="divide-y divide-primary/15">
       {faqItems.map((item, index) => {
         const isOpen = openIndex === index;
-        const questionId = `faq-question-${index}`;
-        const answerId = `faq-answer-${index}`;
+        const questionId = `faq-question-${item.id}`;
+        const answerId = `faq-answer-${item.id}`;
 
         return (
-          <article key={`${item.question}-${index}`}>
+          <article key={`${item.id}-${index}`}>
             <h3>
               <button
                 id={questionId}
