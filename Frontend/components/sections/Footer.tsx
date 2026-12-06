@@ -23,8 +23,6 @@ const Footer = async () => {
     services?.data.groups.flatMap((group) => group.items) ?? [];
   const { company, footer_links, legal_pages } = settings.data;
 
-  console.log("Footer settings:", settings.data);
-
   return (
     <footer className="relative isolate overflow-hidden bg-primary text-white">
       <div className="relative">
