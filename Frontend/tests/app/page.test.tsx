@@ -1,13 +1,18 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { cleanup, render, screen } from "@testing-library/react";
+import { notFound } from "next/navigation";
 
-import Home from "@/app/page";
+import Home, { generateMetadata } from "@/app/page";
 import { getLandingPage, getSettings } from "@/lib/content/index";
 import type { LandingPage, SiteSettings } from "@/types/content";
 
 vi.mock("@/lib/content/index", () => ({
   getLandingPage: vi.fn(),
   getSettings: vi.fn(),
+}));
+
+vi.mock("next/navigation", () => ({
+  notFound: vi.fn(),
 }));
 
 vi.mock("@/components/sections/Hero", () => ({
@@ -85,6 +90,13 @@ vi.mock("@/components/sections/Contact", () => ({
 
 const mockedGetLandingPage = vi.mocked(getLandingPage);
 const mockedGetSettings = vi.mocked(getSettings);
+const mockedNotFound = vi.mocked(notFound);
+
+beforeEach(() => {
+  mockedNotFound.mockImplementation(() => {
+    throw new Error("NEXT_NOT_FOUND");
+  });
+});
 
 afterEach(() => {
   cleanup();
@@ -118,6 +130,77 @@ const settings = {
 } as unknown as SiteSettings;
 
 describe("Home page", () => {
+  it("prefers landing SEO metadata when it is available", async () => {
+    mockedGetLandingPage.mockResolvedValue({
+      ...page,
+      seo: {
+        meta_title: "Landing title",
+        meta_description: "Landing description",
+      },
+    } as LandingPage);
+    mockedGetSettings.mockResolvedValue({
+      ...settings,
+      data: {
+        ...settings.data,
+        seo_defaults: {
+          meta_title: "Default title",
+          meta_description: "Default description",
+        },
+      },
+    } as SiteSettings);
+
+    await expect(generateMetadata()).resolves.toEqual({
+      title: "Landing title",
+      description: "Landing description",
+    });
+  });
+
+  it("falls back to site SEO defaults when landing SEO values are absent", async () => {
+    mockedGetLandingPage.mockResolvedValue({
+      ...page,
+      seo: {
+        meta_title: null,
+        meta_description: null,
+      },
+    } as LandingPage);
+    mockedGetSettings.mockResolvedValue({
+      ...settings,
+      data: {
+        ...settings.data,
+        seo_defaults: {
+          meta_title: "Default title",
+          meta_description: "Default description",
+        },
+      },
+    } as SiteSettings);
+
+    await expect(generateMetadata()).resolves.toEqual({
+      title: "Default title",
+      description: "Default description",
+    });
+  });
+
+  it("does not fail to generate metadata when settings are unavailable", async () => {
+    mockedGetLandingPage.mockResolvedValue({
+      ...page,
+      seo: {},
+    } as LandingPage);
+    mockedGetSettings.mockResolvedValue(null);
+
+    await expect(generateMetadata()).resolves.toEqual({
+      title: undefined,
+      description: undefined,
+    });
+  });
+
+  it("calls notFound when settings are unavailable", async () => {
+    mockedGetLandingPage.mockResolvedValue(page);
+    mockedGetSettings.mockResolvedValue(null);
+
+    await expect(Home()).rejects.toThrow("NEXT_NOT_FOUND");
+    expect(mockedNotFound).toHaveBeenCalledOnce();
+  });
+
   it("renders the correct component for each section type", async () => {
     mockedGetLandingPage.mockResolvedValue(page);
     mockedGetSettings.mockResolvedValue(settings);
@@ -207,15 +290,14 @@ describe("Home page", () => {
     expect(contact).toHaveAttribute("data-privacy-path", "/privacy");
   });
 
-  it("renders nothing when there are no sections", async () => {
+  it("calls notFound when there are no published sections", async () => {
     mockedGetLandingPage.mockResolvedValue({
       sections: [],
     } as unknown as LandingPage);
 
     mockedGetSettings.mockResolvedValue(settings);
 
-    const { container } = render(await Home());
-
-    expect(container.firstChild).toBeEmptyDOMElement();
+    await expect(Home()).rejects.toThrow("NEXT_NOT_FOUND");
+    expect(mockedNotFound).toHaveBeenCalledOnce();
   });
 });

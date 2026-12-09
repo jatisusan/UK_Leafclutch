@@ -1,4 +1,6 @@
 import { Fragment } from "react";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 
 import Hero from "@/components/sections/Hero";
 import Proof from "@/components/sections/Proof";
@@ -14,7 +16,22 @@ import Contact from "@/components/sections/Contact";
 import { getLandingPage, getSettings } from "@/lib/content/index";
 import type { Section, SiteSettings } from "@/types/content";
 
-function renderSection(section: Section, settings: SiteSettings) {
+export async function generateMetadata(): Promise<Metadata> {
+  const [page, settings] = await Promise.all([getLandingPage(), getSettings()]);
+
+  return {
+    title:
+      page.seo.meta_title ??
+      settings?.data.seo_defaults.meta_title ??
+      undefined,
+    description:
+      page.seo.meta_description ??
+      settings?.data.seo_defaults.meta_description ??
+      undefined,
+  };
+}
+
+function renderSection(section: Section, settings: SiteSettings | null) {
   switch (section.key) {
     case "hero":
       return <Hero data={section.data} />;
@@ -35,6 +52,7 @@ function renderSection(section: Section, settings: SiteSettings) {
     case "faqs":
       return <Faq data={section.data} />;
     case "contact":
+      if (!settings) return null;
       return (
         <Contact
           data={section.data}
@@ -47,6 +65,7 @@ function renderSection(section: Section, settings: SiteSettings) {
 
 export default async function Home() {
   const [page, settings] = await Promise.all([getLandingPage(), getSettings()]);
+  if (!settings || !page.sections.length) notFound();
   return (
     <div className="min-h-screen">
       {page.sections.map((section) => (

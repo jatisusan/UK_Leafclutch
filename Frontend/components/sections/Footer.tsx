@@ -11,16 +11,30 @@ async function getCurrentYear() {
 }
 
 const Footer = async () => {
-  const [currentYear, landingPage, settings] = await Promise.all([
-    getCurrentYear(),
-    getLandingPage(),
-    getSettings(),
-  ]);
+   const currentYear = await getCurrentYear();
+
+  let landingPage;
+  let settings;
+
+  try {
+    [landingPage, settings] = await Promise.all([
+      getLandingPage(),
+      getSettings(),
+    ]);
+  } catch (error) {
+    console.error("Failed to load footer content:", error);
+    return null;
+  }
+
+  if (!settings) return null;
+
   const services = landingPage.sections.find(
     (section) => section.key === "services",
   );
+
   const serviceItems =
     services?.data.groups.flatMap((group) => group.items) ?? [];
+
   const { company, footer_links, legal_pages } = settings.data;
 
   return (
