@@ -1,4 +1,4 @@
-import { cacheLife } from "next/cache";
+import { cacheLife, cacheTag } from "next/cache";
 import {
   getLandingPage as getApiLandingPage,
   getSettings as getApiSettings,
@@ -12,6 +12,7 @@ import type { LegalPage } from "@/lib/api/types";
 
 export async function getLandingPage(): Promise<LandingPage> {
   "use cache";
+  cacheTag("landing");
   cacheLife({ stale: 300, revalidate: 300, expire: 3600 });
 
   return await getApiLandingPage();
@@ -19,6 +20,7 @@ export async function getLandingPage(): Promise<LandingPage> {
 
 export async function getSettings(): Promise<SiteSettings | null> {
   "use cache";
+  cacheTag("site");
   cacheLife({ stale: 300, revalidate: 300, expire: 3600 });
 
   return await getApiSettings();
@@ -28,6 +30,7 @@ export async function getPublishedLegalPage(
   path: string,
 ): Promise<LegalPage | null> {
   "use cache";
+  cacheTag("site");
   cacheLife({ stale: 300, revalidate: 300, expire: 3600 });
 
   const settings = await getApiSite();
@@ -40,5 +43,6 @@ export async function getPublishedLegalPage(
 
   if (!legalPage) return null;
 
+  cacheTag(`legal-${legalPage.key}`);
   return await getApiLegalPage(legalPage.key);
 }

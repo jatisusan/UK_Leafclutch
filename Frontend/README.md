@@ -39,10 +39,25 @@ To run the frontend against a locally running backend, set `API_BASE_URL=http://
 | `NEXT_PUBLIC_SITE_URL` | Production | Browser/server | Canonical public origin used by robots and sitemap generation. |
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Enquiries | Browser | Cloudflare Turnstile site key. Enquiry submission is disabled when absent. |
 | `BFF_SHARED_SECRET` | Enquiries | Server | Shared secret sent from the Next.js BFF proxy to FastAPI. Never expose this variable to the browser. |
+| `REVALIDATE_SECRET` | Revalidation | Server | Shared secret required by `POST /api/revalidate`. Must match the backend `REVALIDATE_SECRET`. Never expose this variable to the browser. |
 
 Use `.env.local` for local values. `.env.example` is the tracked template. Do not commit real keys or secrets.
 
 The production robots and sitemap routes require `NEXT_PUBLIC_SITE_URL`. In development they use `http://localhost:3000`.
+
+## Backend revalidation integration
+
+The backend calls `POST /api/revalidate` after a committed publish, unpublish or rollback. The request uses `X-Revalidate-Secret` and the existing JSON fields `collection`, `entity_id`, `version_id` and `action`. Configure `NEXT_REVALIDATE_URL` in the backend as `https://<next-origin>/api/revalidate`, and set the backend `REVALIDATE_SECRET` and frontend `REVALIDATE_SECRET` to the same server-only value.
+
+The endpoint revalidates the landing cache for landing collections, site settings and the sitemap for settings/legal changes, and all known legal-page caches/routes for legal-page changes. It does not accept caller-provided tags or paths.
+
+The backend currently has no retry mechanism or reliable failure record for revalidation calls. A committed content change can therefore remain on the existing cache fallback for up to 300 seconds after a failed or timed-out hook. This does not guarantee the one-minute freshness requirement.
+
+Backend integration gaps remain:
+
+- Collection ordering changes public landing-page order but has no revalidation hook.
+- Project approval creation/revocation changes whether projects are publicly visible but has no revalidation hook.
+- Proof-item approval creation/revocation changes whether figures, testimonials or logos are publicly visible but has no revalidation hook.
 
 ## Available commands
 
